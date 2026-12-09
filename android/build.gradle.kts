@@ -10,11 +10,11 @@ allprojects {
 }
 
 val newBuildDir: File = rootProject.layout.buildDirectory.dir("../../build").get().asFile
-rootProject.layout.buildDirectory.value(newBuildDir)
+rootProject.layout.buildDirectory.set(newBuildDir)
 
 subprojects {
     val newSubprojectBuildDir: File = newBuildDir.resolve(project.name)
-    project.layout.buildDirectory.value(newSubprojectBuildDir)
+    project.layout.buildDirectory.set(newSubprojectBuildDir)
 }
 subprojects {
     project.evaluationDependsOn(":app")

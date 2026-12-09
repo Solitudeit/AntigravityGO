@@ -43,7 +43,7 @@ class RootfsInstaller(
     fun ensureInstalled(force: Boolean = false): BundledManifest {
         val manifest = readManifest()
         if (!force && isInstalled() && installedVersion() == manifest.runtimeVersion) {
-            events.log("system", "Rootfs already installed (\${manifest.runtimeVersion})")
+            events.log("system", "Rootfs already installed (${manifest.runtimeVersion})")
             return manifest
         }
 
@@ -52,12 +52,12 @@ class RootfsInstaller(
         if (!staging.mkdirs()) error("cannot create staging dir")
 
         events.runtime("starting", "Installing bundled rootfs...")
-        events.install("extract", 0.0, "Extracting rootfs (\${manifest.rootfsSize} bytes)")
+        events.install("extract", 0.0, "Extracting rootfs (${manifest.rootfsSize} bytes)")
 
         val total = manifest.rootfsSize.coerceAtLeast(1L)
         var lastPct = -1
 
-        context.assets.open("runtime/\${manifest.rootfsFile}").use { raw ->
+        context.assets.open("runtime/${manifest.rootfsFile}").use { raw ->
             CountingInputStream(raw).use { counted ->
                 XZCompressorInputStream(counted, true).use { xz ->
                     TarArchiveInputStream(xz).use { tar ->
@@ -68,7 +68,7 @@ class RootfsInstaller(
                             if (name.isNotBlank() && name != ".") {
                                 val target = root.resolve(name).normalize()
                                 if (!target.startsWith(root)) {
-                                    throw IllegalStateException("Tar entry escapes staging rootfs: \$name")
+                                    throw IllegalStateException("Tar entry escapes staging rootfs: $name")
                                 }
                                 when {
                                     entry.isDirectory -> Files.createDirectories(target)
@@ -78,7 +78,7 @@ class RootfsInstaller(
                                             try {
                                                 Files.createSymbolicLink(target, Paths.get(entry.linkName))
                                             } catch (e: Exception) {
-                                                events.log("system", "symlink failed \$name -> \${entry.linkName}: \${e.message}")
+                                                events.log("system", "symlink failed $name -> ${entry.linkName}: ${e.message}")
                                             }
                                         }
                                     }
