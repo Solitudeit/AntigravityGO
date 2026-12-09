@@ -1,0 +1,20 @@
+# build output
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+android/local.properties
+android/.gradle/
+.gradle/
+*.iml
+.idea/
+
+# local secrets
+keystore.jks
+keystore.properties
+
+# scratch
+dist/
+patch/
+operit-ref.json
+android/app/src/main/assets/runtime/rootfs.tar.xz
