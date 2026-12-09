@@ -390,7 +390,7 @@ class RuntimeBridge(
         val deadline = System.currentTimeMillis() + 120_000
         var last = ""
         while (System.currentTimeMillis() < deadline) {
-            val line = pump.next(3_000) ?: return Outcome(false, "agy exited before login completed")
+            val line = input.next(3_000) ?: return Outcome(false, "agy exited before login completed")
             if (line.isEmpty()) continue
             last = line.trim()
             runtime.logs.add("agy", last)

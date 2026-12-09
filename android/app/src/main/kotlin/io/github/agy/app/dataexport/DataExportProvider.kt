@@ -6,7 +6,6 @@ import android.content.Intent
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
-import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsProvider
@@ -216,7 +215,7 @@ class DataExportProvider : DocumentsProvider() {
         return flags
     }
 
-    private fun resolveRootProjection(projection: Array<out String>?): Array<String> =
+    private fun resolveRootProjection(projection: Array<out String>?): Array<out String> =
         projection ?: arrayOf(
             DocumentsContract.Root.COLUMN_ROOT_ID,
             DocumentsContract.Root.COLUMN_DOCUMENT_ID,
@@ -228,7 +227,7 @@ class DataExportProvider : DocumentsProvider() {
             DocumentsContract.Root.COLUMN_ICON
         )
 
-    private fun resolveDocProjection(projection: Array<out String>?): Array<String> =
+    private fun resolveDocProjection(projection: Array<out String>?): Array<out String> =
         projection ?: arrayOf(
             DocumentsContract.Document.COLUMN_DOCUMENT_ID,
             DocumentsContract.Document.COLUMN_DISPLAY_NAME,

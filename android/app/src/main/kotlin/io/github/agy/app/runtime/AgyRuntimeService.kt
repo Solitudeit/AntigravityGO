@@ -7,7 +7,6 @@ import android.content.Intent
 import android.os.IBinder
 import io.github.agy.app.AgyApplication
 import io.github.agy.app.MainActivity
-import io.github.agy.app.R
 
 /** Foreground anchor so the agent survives the UI going to background. */
 class AgyRuntimeService : Service() {

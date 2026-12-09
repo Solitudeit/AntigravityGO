@@ -67,28 +67,29 @@ class AgyRuntime(private val context: Context) {
     fun start(cwd: String?): Pair<Boolean, String?> = synchronized(lock) {
         if (proot.isRunning()) {
             if (cwd != null) guestCwd = cwd
-            return@Synchronized true to null
-        }
-        return@Synchronized try {
-            installer.ensureInstalled(force = false)
-            if (cachedRootfsSize < 0) cachedRootfsSize = installer.rootfsSizeBytes()
-            val cwdSafe = (cwd ?: guestCwd).ifBlank { "/root/workspace" }
-            File(installer.rootfsDir(), cwdSafe.removePrefix("/")).mkdirs()
-
-            events.runtime("starting", "Starting Ubuntu + agy acp")
-            events.agent("starting")
-            proot.start(
-                installer.rootfsDir(),
-                listOf("/usr/local/bin/agy", "acp")
-            )
-            guestCwd = cwdSafe
-            agentRunning = true
-            events.runtime("ready", "proot ready")
             true to null
-        } catch (e: Exception) {
-            events.runtime("exited", e.message ?: "start failed", -1)
-            agentRunning = false
-            false to (e.message ?: e.javaClass.simpleName)
+        } else {
+            try {
+                installer.ensureInstalled(force = false)
+                if (cachedRootfsSize < 0) cachedRootfsSize = installer.rootfsSizeBytes()
+                val cwdSafe = (cwd ?: guestCwd).ifBlank { "/root/workspace" }
+                File(installer.rootfsDir(), cwdSafe.removePrefix("/")).mkdirs()
+
+                events.runtime("starting", "Starting Ubuntu + agy acp")
+                events.agent("starting")
+                proot.start(
+                    installer.rootfsDir(),
+                    listOf("/usr/local/bin/agy", "acp")
+                )
+                guestCwd = cwdSafe
+                agentRunning = true
+                events.runtime("ready", "proot ready")
+                true to null
+            } catch (e: Exception) {
+                events.runtime("exited", e.message ?: "start failed", -1)
+                agentRunning = false
+                false to (e.message ?: e.javaClass.simpleName)
+            }
         }
     }
 
