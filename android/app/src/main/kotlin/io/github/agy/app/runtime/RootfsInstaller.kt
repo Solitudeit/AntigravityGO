@@ -57,7 +57,7 @@ class RootfsInstaller(
         val total = manifest.rootfsSize.coerceAtLeast(1L)
         var lastPct = -1
 
-        context.assets.open("runtime/${manifest.rootfsFile}").use { raw ->
+        context.assets.open("flutter_assets/runtime/${manifest.rootfsFile}").use { raw ->
             CountingInputStream(raw).use { counted ->
                 XZCompressorInputStream(counted, true).use { xz ->
                     TarArchiveInputStream(xz).use { tar ->
@@ -140,7 +140,7 @@ class RootfsInstaller(
     }
 
     fun readManifest(): BundledManifest =
-        context.assets.open("runtime/manifest.json").use { input ->
+        context.assets.open("flutter_assets/runtime/manifest.json").use { input ->
             BundledManifest.parse(input.readBytes().decodeToString())
         }
 

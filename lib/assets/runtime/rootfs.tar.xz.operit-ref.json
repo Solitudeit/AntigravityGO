@@ -2,8 +2,8 @@
   "format": "operit_file_reference",
   "version": 1,
   "nodeId": "core-1795089728964-680d4ebb1f464a84b58a8f92b5039e21",
-  "path": "/operitapp/workspaces/AntigravityGO/repo/android/app/src/main/assets/runtime/rootfs.tar.xz",
+  "path": "/operitapp/workspaces/AntigravityGO/repo/lib/assets/runtime/rootfs.tar.xz",
   "fileName": "rootfs.tar.xz",
   "fileSize": 95244304,
-  "modifiedAt": 1796823174653326
+  "modifiedAt": 1796827877125324
 }

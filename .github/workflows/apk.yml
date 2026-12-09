@@ -41,10 +41,10 @@ jobs:
 
       - name: Fetch bundled rootfs
         run: |
-          mkdir -p android/app/src/main/assets/runtime
-          curl -fL --retry 3 --retry-delay 5 -o android/app/src/main/assets/runtime/rootfs.tar.xz https://github.com/Solitudeit/AntigravityGO/releases/download/runtime-v1/rootfs.tar.xz
-          ls -la android/app/src/main/assets/runtime/
-          test "$(stat -c%s android/app/src/main/assets/runtime/rootfs.tar.xz)" -eq 95244304
+          mkdir -p lib/assets/runtime
+          curl -fL --retry 3 --retry-delay 5 -o lib/assets/runtime/rootfs.tar.xz https://github.com/Solitudeit/AntigravityGO/releases/download/runtime-v1/rootfs.tar.xz
+          ls -la lib/assets/runtime/
+          test "$(stat -c%s lib/assets/runtime/rootfs.tar.xz)" -eq 95244304
 
       - name: pub get
         run: flutter pub get

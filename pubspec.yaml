@@ -16,3 +16,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - lib/assets/runtime/rootfs.tar.xz
+    - lib/assets/runtime/manifest.json
